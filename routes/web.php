@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BukuController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\GoogleController;
@@ -7,7 +8,6 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PeminjamanController;
 use App\Http\Controllers\PortofolioController;
 use App\Http\Controllers\UserController;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -20,12 +20,11 @@ use Illuminate\Support\Facades\Route;
 */
 
 // =========================================================================
-// 1. RUTE AUTENTIKASI (LOGIN, REGISTER, FORGOT PASSWORD, LOGOUT)
+// 1. RUTE AUTENTIKASI (LOGIN, LOGOUT, GOOGLE SSO)
 // =========================================================================
-Auth::routes([
-    'register' => false,
-    'reset'    => false,
-]);
+Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [LoginController::class, 'login']);
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 // Login Google SSO (Hanya untuk tamu / belum login)
 Route::middleware('guest')->group(function () {
