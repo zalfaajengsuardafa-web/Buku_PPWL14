@@ -8,7 +8,9 @@ use App\Models\User;
 use App\Notifications\UserBaruNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
 
 class GoogleController extends Controller
@@ -29,11 +31,7 @@ class GoogleController extends Controller
                 ->with('error', 'Login dengan Google gagal atau dibatalkan. Silakan coba lagi.');
         }
 
-        // 2b) Batasi hanya email kampus (@mail.ugm.ac.id)
-        if (! str_ends_with(strtolower($googleUser->getEmail()), '@mail.ugm.ac.id')) {
-            return redirect()->route('login')
-                ->with('error', 'Hanya email kampus (@mail.ugm.ac.id) yang diperbolehkan.');
-        }
+        // Email apa pun diperbolehkan (tidak dibatasi domain tertentu)
 
         // 3) Cari user berdasarkan google_id, atau email (jika dulu daftar manual)
         $user = User::where('google_id', $googleUser->getId())
@@ -45,8 +43,9 @@ class GoogleController extends Controller
         if (! $user) {
             // 4a) Belum terdaftar -> buat akun baru
             $user = User::create([
-                'name'              => $googleUser->getName(),
+                'name'              => $googleUser->getName() ?: explode('@', $googleUser->getEmail())[0],
                 'email'             => $googleUser->getEmail(),
+                'password'          => Hash::make(Str::random(24)),
                 'google_id'         => $googleUser->getId(),
                 'avatar'            => $googleUser->getAvatar(),
                 'email_verified_at' => now(),
