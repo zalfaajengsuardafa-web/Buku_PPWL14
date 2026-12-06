@@ -52,7 +52,8 @@
                     {{-- Sampul buku (hasil upload) atau placeholder bila belum ada --}}
                     @if ($buku->cover)
                         <img src="{{ asset('storage/' . $buku->cover) }}" class="card-img-top"
-                             alt="Sampul {{ $buku->judul }}" style="height: 260px; object-fit: cover;">
+                             alt="Sampul {{ $buku->judul }}" style="height: 260px; object-fit: cover;"
+                             onerror="this.onerror=null; this.src='{{ asset('images/' . ($buku->foto ?: 'laskar-pelangi.jpg')) }}';">
                     @elseif ($buku->foto)
                         <img src="{{ asset('images/' . $buku->foto) }}" class="card-img-top"
                              alt="Sampul {{ $buku->judul }}" style="height: 260px; object-fit: cover;">
