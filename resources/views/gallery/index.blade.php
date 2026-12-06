@@ -103,7 +103,7 @@
                                 {{-- Mengirim permintaan untuk menghapus
                                      data galeri berdasarkan ID-nya. --}}
                                 <form action="{{ route('gallery.destroy', $gallery->id) }}"
-                                      method="POST">
+                                      method="POST" class="m-0">
 
                                     {{-- Token untuk memvalidasi permintaan form. --}}
                                     @csrf
