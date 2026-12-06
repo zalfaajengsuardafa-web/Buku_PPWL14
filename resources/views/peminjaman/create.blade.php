@@ -29,7 +29,7 @@
                     <select name="buku_id" id="buku_id" class="form-select" required>
                         <option value="">-- Pilih Judul Buku --</option>
                         @foreach ($daftarBuku as $buku)
-                            <option value="{{ $buku->id }}">{{ $buku->judul }}</option>
+                            <option value="{{ $buku->id }}" {{ request('buku_id') == $buku->id ? 'selected' : '' }}>{{ $buku->judul }}</option>
                         @endforeach
                     </select>
                 </div>

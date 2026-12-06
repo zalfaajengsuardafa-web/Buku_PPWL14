@@ -91,7 +91,7 @@
                             </div>
 
                             {{-- Wadah tombol Edit dan Hapus. --}}
-                            <div class="d-flex justify-content-center gap-2 mt-2">
+                            <div class="d-flex justify-content-center align-items-center gap-2 mt-2">
 
                                 {{-- Membuka form edit untuk data galeri
                                      berdasarkan ID foto yang dipilih. --}}

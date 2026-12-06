@@ -53,6 +53,9 @@
                     @if ($buku->cover)
                         <img src="{{ asset('storage/' . $buku->cover) }}" class="card-img-top"
                              alt="Sampul {{ $buku->judul }}" style="height: 260px; object-fit: cover;">
+                    @elseif ($buku->foto)
+                        <img src="{{ asset('images/' . $buku->foto) }}" class="card-img-top"
+                             alt="Sampul {{ $buku->judul }}" style="height: 260px; object-fit: cover;">
                     @else
                         <div class="bg-primary bg-opacity-10 text-primary d-flex flex-column align-items-center justify-content-center"
                              style="height: 260px;">
@@ -110,14 +113,14 @@
                             </form>
                         </div>
                     @else
-                        {{-- Tombol tampilan untuk user (belum memiliki fungsi lanjutan) --}}
+                        {{-- Tombol tampilan untuk user --}}
                         <div class="card-footer bg-light border-0 d-grid gap-2 p-3">
-                            <button type="button" class="btn btn-outline-primary btn-sm rounded-2">
+                            <a href="{{ route('galeri.buku', $buku->buku_seo) }}" class="btn btn-outline-primary btn-sm rounded-2">
                                 <i class="fas fa-eye me-1"></i> Lihat Detail
-                            </button>
-                            <button type="button" class="btn btn-primary btn-sm rounded-2">
+                            </a>
+                            <a href="{{ route('peminjaman.create', ['buku_id' => $buku->id]) }}" class="btn btn-primary btn-sm rounded-2">
                                 <i class="fas fa-shopping-cart me-1"></i> Pinjam / Beli
-                            </button>
+                            </a>
                         </div>
                     @endif
                 </div>

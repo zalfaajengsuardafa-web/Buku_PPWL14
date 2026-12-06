@@ -32,5 +32,9 @@
     </div>
 </section>
 
-<a href="{{ route('buku.list') }}" class="btn btn-secondary mt-3">Kembali</a>
+<div class="d-flex gap-2 mt-3">
+    <a href="{{ route('buku.list') }}" class="btn btn-secondary">Kembali</a>
+    <a href="{{ route('gallery.index') }}" class="btn btn-primary">Lihat Galeri</a>
+    <a href="{{ route('peminjaman.create', ['buku_id' => $bukus->id]) }}" class="btn btn-success">Pinjam Buku</a>
+</div>
 @endsection
